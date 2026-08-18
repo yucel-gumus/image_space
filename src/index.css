@@ -287,6 +287,56 @@ main::after {
   color: var(--color-mint-deep);
 }
 
+.dev-link-btn {
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-out);
+}
+
+.dev-link-btn:hover {
+  border-color: var(--color-mint);
+  color: var(--color-mint-ink);
+  background: var(--glass-cream-solid);
+}
+
+.dev-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-mint-deep);
+  box-shadow: 0 0 10px var(--color-mint);
+  display: inline-block;
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { transform: scale(0.95); opacity: 0.85; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.sidebar-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  text-align: center;
+  background: var(--glass-cream);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sidebar-footer a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  font-weight: 700;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.sidebar-footer a:hover {
+  color: var(--color-mint-deep);
+}
+
 /* =============================================================================
    Footer dock
    ============================================================================= */

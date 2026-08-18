@@ -63,6 +63,13 @@ const Sidebar = memo(() => {
                     <li className="empty-state">Kütüphanede görsel bulunamadı.</li>
                 )}
             </ul>
+
+            <div className="sidebar-footer">
+                <span>Geliştirici: </span>
+                <a href="https://www.yucelgumus.dev/" target="_blank" rel="noopener noreferrer">
+                    Yücel Gümüş
+                </a>
+            </div>
         </aside>
     );
 });

@@ -62,6 +62,17 @@ const App = memo(() => {
                 </div>
 
                 <div className="header-actions">
+                    <a
+                        href="https://www.yucelgumus.dev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ghost-btn dev-link-btn"
+                        aria-label="Geliştirici: Yücel Gümüş"
+                    >
+                        <span className="dev-beacon" aria-hidden="true" />
+                        <span>Yücel Gümüş</span>
+                    </a>
+
                     <button
                         type="button"
                         className="ghost-btn"
@@ -93,9 +104,6 @@ const App = memo(() => {
                     hasResults={!!highlightNodes}
                 />
 
-                <div className="text-xs opacity-75">
-                    Geliştirici: <a href="https://www.yucelgumus.dev/" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:opacity-100">Yücel Gümüş</a>
-                </div>
                 <LayoutControls
                     activeLayout={layout}
                     onLayoutChange={handleLayoutChange}
