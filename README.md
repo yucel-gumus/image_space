@@ -1,93 +1,123 @@
-# 🌌 Resim Uzayı (3D Semantic Photo Space Explorer)
+# 🌌 Image Space - 3D Multimodal Image Embedding & Vision Studio
 
-Resim Uzayı; onlarca etiketli fotoğrafı 3 boyutlu bir uzayda küresel (spherical) veya ızgara (grid) düzeninde listeleyen, Google Gemini yapay zeka modelinin gücüyle doğal dilde aramalar yapıp aranan kelimeyle semantik olarak en çok uyuşan görselleri 3D alanda canlı olarak vurgulayan modern bir **React 19 + Three.js + React Three Fiber (R3F)** web uygulamasıdır.
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-Multimodal_Vision-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-yucelgumus.dev-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.yucelgumus.dev/)
+
+> Yüzlerce görseli ve yapay zeka gömmelerini (embeddings) **Three.js & WebGL** ile 3 boyutlu uzayda (Küre ve UMAP 2D/3D Grid projeksiyonları) görselleştiren, anlamsal görsel araması ve **Google Gemini** ile derinlemesine görüntü analizi sunan 3D görsel uzayı.
 
 ---
 
 ## 🌟 Öne Çıkan Özellikler
 
-### 1. 3 Boyutlu İnteraktif Görselleştirme (Three.js & R3F)
-* **Küresel Düzen (Spherical Layout):** Tüm fotoğraflar 3D küre koordinatları (enlem/boylam benzeri theta-phi hesaplamaları) kullanılarak üç boyutlu bir küre etrafına dizilir.
-* **Izgara Düzeni (Grid Layout):** Fotoğraflar 2 boyutlu düzlemsel bir matris yapısında konumlandırılır.
-* **Fly-To ve Kamera Odaklanması:** Herhangi bir görsele tıklandığında kamera o görsele doğru pürüzsüzce yaklaşır (OrbitControls entegrasyonu).
-* **Otomatik Yavaş Dönme:** Küre, kullanıcı harita ile etkileşime girmediğinde kendi ekseni etrafında yavaşça döner. Etkileşim algılandığında (drag/scroll) otomatik olarak duraklar.
-
-### 2. Semantik AI Arama & Vurgulama
-* **Doğal Dil Arama Sorguları:** Kullanıcılar *"Kış mevsimi"*, *"Uzay ve teknoloji"* gibi kavramsal aramalar yapabilir.
-* **Akıllı Eşleşme:** Gemini AI, sorgu terimini analiz eder ve görsellerin etiketleriyle semantik olarak eşleşenleri seçer.
-* **Dinamik 3D Vurgulama:** Eşleşen görsel panelleri 3D uzayda büyür (scale-up), parlaklıkları artar ve öne doğru çıkar. Eşleşmeyenler ise soluklaşır.
-
-### 3. İleri Seviye 3D Performans Optimizasyonları
-* **Frustum Culling:** Kameranın görüş açısı (frustum) dışında kalan 3D paneller render edilmez. Bu sayede yüzlerce yüksek çözünürlüklü görsel olsa dahi 60 FPS performans korunur.
-* **Akıllı Doku Önbelleği (Texture Cache):** Aynı dokular (textures) tekrar tekrar ekran kartı belleğine (GPU VRAM) yüklenmez, RAM ve VRAM üzerinde cache'lenir.
-* **Suspense & Lazy Loading:** Görseller arka planda asenkron olarak yüklenir, böylece uygulamanın ilk açılış hızı (LCP) 2.5 saniyenin altında tutulur.
+- 🪐 **3D Küre ve UMAP Projeksiyon Düzenleri:** Görselleri benzerlik ilişkilerine göre 3 boyutlu küre (Sphere) veya UMAP boyut indirgeme uzayında konumlandırma (`sphere.json`, `umap-grid.json`).
+- 🎮 **Akıcı 3D Kamera & Navigasyon:** Otomatik dönüş (auto-rotation), fare ile serbest uçuş, yumuşak odaklanma (smooth camera zoom) ve serbest açı kontrolleri.
+- 🔍 **Anlamsal Görsel Arama & Filtreleme:** Prompt veya anahtar kelimelere göre uzaydaki en yakın görsellere anında odaklanma.
+- 🖼️ **Gelişmiş Doku & Bellek Optimizasyonu (Texture Service):** Yüksek çözünürlüklü yüzlerce görsel düğümünü (PhotoNodes) GPU belleğini yormadan dinamik yükleme.
+- 🤖 **Google Gemini Görsel Analizi:** Seçilen görsel hakkında anlık çok modlu betimleme, etiketleme ve estetik değerlendirme.
 
 ---
 
-## 🏗️ Mimarî Akış ve Güvenlik Gücü
+## 🏗️ Mimari & 3D WebGL Düzeni
 
-API anahtarlarını korumak için tarayıcı doğrudan Gemini sunucuları yerine **Vercel Serverless Function Proxy** üzerinden sorgulama yapar:
+```mermaid
+graph TD
+    Data[(Görsel Veri Seti & UMAP / Sphere JSON)] --> TextureSvc[Texture & Memory Loader]
+    TextureSvc --> Scene[Three.js Scene Content]
+    Scene --> Nodes[Photo Nodes & 3D Mesh Matrix]
+    Scene --> CamCtrl[Camera Animation & Auto Rotation]
+    User([Kullanıcı Etkileşimi]) -->|Seçim & Odaklanma| Nodes
+    Nodes --> GeminiService[Gemini Multimodal AI Service]
+    GeminiService --> Sidebar[Sidebar Metadata & Caption Deck]
+```
 
-```
-[ Tarayıcı (React Three Fiber) ] ──(POST /api/generate)──► [ Vercel Serverless (api/generate.ts) ]
-                                                                       │
-                                                             (X-API-Key Yetkilendirme)
-                                                                       ▼
-[ Gemini 3.5 Flash ] ◄──(Semantik Analiz & Etiketler)─── [ Python Backend (api.yucelgumus.dev) ]
-```
+| Modül | Açıklama |
+| :--- | :--- |
+| **`src/components/three/`** | `PhotoViz`, `PhotoNode`, `SceneContent` Three.js bileşenleri |
+| **`src/hooks/useCameraAnimation.ts`** | Seçilen görsele 3D bezier eğrisiyle yumuşak kamera geçişi |
+| **`src/services/texture/`** | GPU texture yönetimi ve bellek boşaltma mekanizmaları |
+| **`src/services/api/llm.service.ts`** | Görselleri Gemini AI ile açıklama ve prompt analizi |
 
 ---
 
-## 📂 Proje Klasör Yapısı
+## 🚀 Hızlı Başlangıç
 
-```
-image_space/
-├── src/
-│   ├── components/
-│   │   ├── PhotoNode.tsx    # R3F Mesh bileşeni (Fotoğrafın 3D paneli, Hover ve Scale animasyonları)
-│   │   ├── PhotoViz.tsx     # Three.js Canvas, Kamera (OrbitControls), Işıklandırma ve Layout kontrolleri
-│   │   └── Sidebar.tsx      # Arama paneli ve kategori geçişleri
-│   ├── actions.js           # Zustand + Immer durum yönetim eylemleri
-│   ├── app.jsx              # Ana React arayüz katmanı
-│   └── main.jsx
-├── api/
-│   └── generate.ts          # Vercel Serverless Gateway Proxy
-├── vite.config.ts           # Terser minifier ve dev proxy yapılandırması
-├── vercel.json              # Endpoint yönlendirmeleri
-└── package.json
-```
+### Gereksinimler
+- **Node.js**: v18.0+
+- **Google Gemini API Key**
 
----
+### Kurulum
 
-## 🚀 Kurulum ve Yerel Çalıştırma
-
-### 1. Bağımlılıkları Yükleyin
 ```bash
 git clone https://github.com/yucel-gumus/image_space.git
 cd image_space
-npm install --legacy-peer-deps
+
+npm install
 ```
 
-### 2. Ortam Değişkenleri (`.env`)
-Proje kök dizininde `.env` oluşturun:
+### Ortam Değişkenleri (`.env`)
 
 ```env
-# Yerel Gateway Bağlantısı
-VITE_API_URL=https://api.yucelgumus.dev
-GATEWAY_CLIENT_API_KEY=your_client_api_key
-
-# Üretim (Production) API Bağlantısı
-AI_API_URL=https://python-backend-270384591051.europe-west3.run.app
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 3. Geliştirme Sunucusunu Başlatma
+### Çalıştırma
+
 ```bash
 npm run dev
 ```
-Uygulama `http://localhost:5173` adresinde başlayacaktır.
 
 ---
 
-## 🔗 Canlı Bağlantılar
-* **Canlı Demo:** [https://image-space-ten.vercel.app](https://image-space-ten.vercel.app)
-* **Geliştirici LinkedIn:** [https://linkedin.com/in/yucel-gumus](https://linkedin.com/in/yucel-gumus)
+## 📂 Proje Dizin Yapısı
+
+```
+image_space/
+├── public/
+│   ├── sphere.json                 # 3D küre koordinat matrisi
+│   └── umap-grid.json              # UMAP boyut indirgeme verisi
+├── api/
+│   ├── analyze-image.ts            # Görsel analiz serverless endpoint
+│   └── generate.ts                 # AI görsel üretim endpoint
+├── index.html
+├── package.json
+├── vite.config.ts
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── store/                      # Uygulama durum yönetimi
+    ├── hooks/
+    │   ├── useCameraAnimation.ts   # Kamera animasyonları
+    │   ├── useAutoRotation.ts      # Otomatik 3D dönüş
+    │   └── useVisibleImages.ts     # Frustum culling / görünürlük optimizasyonu
+    ├── components/
+    │   ├── three/                  # Three.js 3D bileşenleri
+    │   └── ui/                     # Arama, yükleme ve detay panelleri
+    └── services/
+        ├── texture/                # Doku yükleyici servis
+        └── api/llm.service.ts      # Gemini entegrasyonu
+```
+
+---
+
+## 📄 Lisans
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+
+---
+
+## 👨‍💻 Geliştirici & İletişim
+
+**Yücel Gümüş** - Full Stack Developer
+
+- 🌐 **Web Sitesi / Portfolyo:** [yucelgumus.dev](https://www.yucelgumus.dev/)
+- 💼 **LinkedIn:** [linkedin.com/in/yucel-gumus](https://www.linkedin.com/in/yucel-gumus/)
+- 🐙 **GitHub:** [@yucel-gumus](https://github.com/yucel-gumus)
+
+<p align="left">
+  <a href="https://www.yucelgumus.dev/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Developed%20by-Yücel%20Gümüş-blue?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Yücel Gümüş Portfolio" />
+  </a>
+</p>
