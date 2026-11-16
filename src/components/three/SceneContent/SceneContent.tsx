@@ -318,10 +318,10 @@ const SceneContent: React.FC = () => {
 
     return (
         <>
-            <ambientLight intensity={1.85} color="#FFEBD3" />
-            <hemisphereLight args={['#FFEBD3', '#3D231C', 0.55]} />
-            <directionalLight position={[40, 80, 60]} intensity={0.65} color="#FFB6A6" />
-            <directionalLight position={[-50, 30, -40]} intensity={0.35} color="#9BCEC1" />
+            <ambientLight intensity={1.65} color="#F5F9F5" />
+            <hemisphereLight args={['#F5F9F5', '#DCE3EA', 0.45]} />
+            <directionalLight position={[40, 80, 60]} intensity={0.4} color="#F5F9F5" />
+            <directionalLight position={[-50, 30, -40]} intensity={0.25} color="#DBE6DD" />
             <OrbitControls
                 ref={controlsRef as React.RefObject<any>}
                 onStart={onInteractionStart}

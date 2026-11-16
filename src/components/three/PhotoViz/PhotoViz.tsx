@@ -18,7 +18,7 @@ const PhotoViz: React.FC = () => {
                 far: CAMERA.FAR,
             }}
             onPointerMissed={handlePointerMissed}
-            // Warm terracotta scene — cream UI chrome floats above
+            // İpek Küllü Arduvaz canvas (#EDF3EE) — 3D photo sphere floats inside mist green
             style={{ background: 'transparent' }}
             gl={{
                 antialias: true,
@@ -26,8 +26,8 @@ const PhotoViz: React.FC = () => {
                 powerPreference: 'high-performance',
             }}
         >
-            <color attach="background" args={['#2a1814']} />
-            <fog attach="fog" args={['#2a1814', 420, 1400]} />
+            <color attach="background" args={['#EDF3EE']} />
+            <fog attach="fog" args={['#EDF3EE', 420, 1400]} />
             <SceneContent />
         </Canvas>
     );

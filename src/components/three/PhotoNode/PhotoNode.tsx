@@ -70,13 +70,12 @@ const PhotoNodeContent = memo<PhotoNodeContentProps>(({
         animate: animateProps,
     };
 
-    // Motion material props
+    // Motion material props (preserve original photo textures without tint)
     const motionMaterialProps = {
         map: texture,
         initial: { opacity: 0 },
         animate: { opacity },
         transition: { duration: ANIMATION.OPACITY_DURATION },
-        color: '#fff',
     };
 
     const MotionGroup = motion.group as any;
@@ -120,7 +119,7 @@ const LoadingPlaceholder = memo<LoadingPlaceholderProps>(({ x, y, z }) => {
             <Billboard>
                 <mesh scale={[THUMBNAIL.WIDTH, THUMBNAIL.HEIGHT, 1]}>
                     <planeGeometry />
-                    <meshStandardMaterial color="#333" opacity={0.3} transparent />
+                    <meshStandardMaterial color="#BCC7D2" opacity={0.45} transparent />
                 </mesh>
             </Billboard>
         </MotionGroup>
