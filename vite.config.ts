@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const isProduction = mode === 'production';
-  const gatewayTarget = (env.AI_API_URL || env.GEMINI_GATEWAY_URL || 'https://python-backend-270384591051.europe-west3.run.app').replace(
+  const gatewayTarget = (env.AI_API_URL || env.GEMINI_GATEWAY_URL || 'http://127.0.0.1:8000').replace(
     /\/$/,
     ''
   );
@@ -63,7 +63,7 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: gatewayTarget,
           changeOrigin: true,
-          secure: true,
+          secure: gatewayTarget.startsWith('https://'),
           configure: (proxy) => {
             proxy.on('proxyReq', (proxyReq) => {
               const key = env.GATEWAY_CLIENT_API_KEY || env.CLIENT_API_KEY;
